@@ -5,6 +5,8 @@ import mx.edu.utez.aplicacion5e.error.errorTypes.CustomNotContentException;
 import mx.edu.utez.aplicacion5e.error.errorTypes.CustomNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -59,5 +61,19 @@ public class GlobalErrorHandler {
                 .log(Level.SEVERE, null, ex);
 
         return new ResponseEntity<>("Ocurrió un error interno inesperado", HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<String> handleBadCredentials(BadCredentialsException ex)
+    {
+        return new ResponseEntity<>("Usuario o contraseña incorrectos",
+                HttpStatus.UNAUTHORIZED);
+
+    }
+    @ExceptionHandler(DisabledException.class)
+    public ResponseEntity<String> handleDisabled(DisabledException ex) {
+        return new ResponseEntity<>("Cuenta deshabilitada", HttpStatus.FORBIDDEN);
     }
 }
